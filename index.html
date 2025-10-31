@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>𝐔𝐂𝐄𝐘 𝐓𝐎𝐎𝐋 𝐊𝐈𝐓</title>
+  !-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Mila+Handwriting&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle, #4b0000, #1a0000);
+      color: white;
+      overflow-x: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    header {
+      width: 100%;
+      background: black;
+      text-align: center;
+      padding: 20px 0;
+      position: relative;
+    }
+    
+    .scary-title {
+      font-size: 5rem;
+      color: red;
+      font-weight: bold;
+      text-shadow: 0 0 15px crimson, 0 0 30px red, 0 0 60px darkred;
+    }
+
+    /* Menu button - left */
+    .menu-btn {
+      position: absolute;
+      left: 20px;
+      bottom: -40px;
+      font-size: 2.5rem;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+    
+    /* Side menu */
+    .side-menu {
+      position: fixed;
+      top: 0;
+      left: -300px;
+      width: 300px;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      box-shadow: 5px 0 15px rgba(0,0,0,0.8);
+      transition: 0.3s;
+      padding: 20px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .side-menu.active {
+      left: 0;
+    }
+
+    .side-menu h2 {
+      color: crimson;
+      margin-bottom: 20px;
+    }
+
+    .side-options {
+      flex-grow: 1;
+    }
+    
+    .side-option:hover {
+      background: crimson;
+    }
+
+    .side-back {
+      margin-top: 20px;
+      padding: 15px;
+      background: crimson;
+      color: white;
+      text-align: center;
+      font-size: 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 0 10px red;
+    }
+
+    /* Ban options - centered side by side */
+    .ban-options {
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 80px;
+    }
+    
+    .ban-btn {
+      padding: 30px 70px;
+      font-size: 2.2rem;
+      font-family: 'Mila Handwriting', cursive;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, crimson, darkred);
+      color: white;
+      text-shadow: 0 0 6px black;
+      box-shadow: 0 0 20px red;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .ban-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Popup windows - larger */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .popup-content {
+      background: #220000;
+      padding: 50px;
+      border-radius: 15px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 0 40px red;
+      max-width: 600px;
+      width: 90%;
+      font-size: 1.3rem;
+    }
+    
+    .popup-content h3 {
+      margin-bottom: 25px;
+      color: crimson;
+      font-size: 2rem;
+    }
+
+    .popup-content input {
+      width: 95%;
+      padding: 15px;
+      margin-bottom: 25px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+    }
+
+    .popup-content button {
+      margin: 15px;
+      padding: 15px 30px;
+      border: none;
+      background: crimson;
+      color: white;
+      font-size: 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 0 15px red;
+    }
+  </style>
+  
+  </head>
+<body>
+  <header>
+    <span class="scary-title"> 𝐔𝐂𝐄𝐘 𝐁𝐀𝐍 𝐓𝐎𝐎𝐋🐍 </span>
+    <!-- Menu button now at left -->
+    <button class="menu-btn">☰</button>
+  </header>
+
+  <!-- Side menu -->
+  <div class="side-menu" id="sideMenu">
+    <div>
+      <h2>Options</h2>
+      <div class="side-options">
+        <div class="side-option" onclick="showComingSoon('Create Acc')">Create Acc</div>
+        <div class="side-option" onclick="showComingSoon('Facebook Ban')">Facebook Ban</div>
+        <div class="side-option" onclick="showComingSoon('TikTok Ban')">TikTok Ban</div>
+        <div class="side-option" onclick="showComingSoon('Instagram Ban')">Instagram Ban</div>
+        <div class="side-option" onclick="showComingSoon('WhatsApp Ban')">WhatsApp Ban</div>
+      </div>
+      </div>
+    <div class="side-back" onclick="closeSideMenu()">Back</div>
+  </div>
+
+  <!-- Ban options -->
+  <div class="ban-options">
+    <button class="ban-btn" onclick="openBanPopup('Permanent')">Permanent Ban</button>
+    <button class="ban-btn" onclick="openBanPopup('Temporary')">Temporary Ban</button>
+  </div>
+
+  <!-- Popups -->
+  <div class="popup" id="banPopup">
+    <div class="popup-content">
+      <h3 id="banTitle"></h3>
+      <input type="text" id="phoneNumber" placeholder="Enter number e.g 263XXXXXXXXX">
+      <br>
+      <button onclick="confirmBan()">Ban</button>
+      <button onclick="closePopup('banPopup')">Exit</button>
+    </div>
+  </div>
+
+  <div class="popup" id="confirmPopup">
+    <div class="popup-content">
+      <h3>Confirm Ban</h3>
+      <p>Do you want to ban this WhatsApp user?</p>
+      <button onclick="targetEliminated()">Yes</button>
+      <button onclick="closePopup('confirmPopup')">Exit</button>
+    </div>
+  </div>
+
+  <div class="popup" id="eliminatedPopup">
+    <div class="popup-content">
+      <h3>Target Eliminated by Ucey ✅</h3>
+      <button onclick="closePopup('eliminatedPopup')">Close</button>
+    </div>
+  </div>
+
+  <div class="popup" id="comingSoonPopup">
+    <div class="popup-content">
+      <h3 id="comingSoonText"></h3>
+      <p>Coming soon...</p>
+      <button onclick="closePopup('comingSoonPopup')">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const sideMenu = document.getElementById('sideMenu');
+
+    document.querySelector('.menu-btn').addEventListener('click', () => {
+      sideMenu.classList.toggle('active');
+    });
+
+    function closeSideMenu() {
+      sideMenu.classList.remove('active');
+    }
+
+    function openBanPopup(type) {
+      document.getElementById('banTitle').innerText = type + " Ban";
+      document.getElementById('banPopup').style.display = 'flex';
+    }
+
+    function confirmBan() {
+      document.getElementById('banPopup').style.display = 'none';
+      document.getElementById('confirmPopup').style.display = 'flex';
+    }
+
+    function targetEliminated() {
+      document.getElementById('confirmPopup').style.display = 'none';
+      document.getElementById('eliminatedPopup').style.display = 'flex';
+    }
+
+    function closePopup(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    function showComingSoon(option) {
+      document.getElementById('comingSoonText').innerText = option;
+      document.getElementById('comingSoonPopup').style.display = 'flex';
+      closeSideMenu();
+    }
+  </script>
+</body>
+</html>
